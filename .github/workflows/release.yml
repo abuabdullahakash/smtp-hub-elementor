@@ -1,0 +1,40 @@
+name: Release Plugin ZIP
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & Publish Release ZIP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build WordPress-installable ZIP
+        run: |
+          mkdir -p build/smtp-hub-elementor
+          rsync -a \
+            --exclude='.git*' \
+            --exclude='README.md' \
+            --exclude='CHANGELOG.md' \
+            --exclude='build' \
+            ./ build/smtp-hub-elementor/
+          (cd build && zip -r ../smtp-hub-elementor.zip smtp-hub-elementor)
+
+      - name: Upload ZIP to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" smtp-hub-elementor.zip --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" smtp-hub-elementor.zip \
+              --generate-notes \
+              --title "${GITHUB_REF_NAME} — Production Release"
+          fi

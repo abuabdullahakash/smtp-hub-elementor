@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint:
+    name: PHP ${{ matrix.php-version }} Lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: [ '7.4', '8.1', '8.2', '8.3' ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: none
+
+      - name: PHP syntax check
+        run: |
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  js-check:
+    name: Plugin Structure & Assets Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required release files exist
+        run: |
+          test -f elementor-smtp-hub.php
+          test -f uninstall.php
+          test -f readme.txt
+          test -f LICENSE
+          test -f assets/js/jspdf.umd.min.js
