@@ -90,5 +90,5 @@ When SMTP sending is enabled and configured by a site administrator, the plugin 
 
 == Upgrade Notice ==
 
-= 2.2.1 =
-Highly recommended upgrade for full compatibility, local asset optimization, and security compliance.
+= 2.3.0 =
+Critical security hardening, MySQL 8.0 strict-mode schema & pagination fixes, and clean uninstall support. Highly recommended upgrade for all sites.

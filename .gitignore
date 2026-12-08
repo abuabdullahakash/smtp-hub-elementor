@@ -1,13 +1,8 @@
 .DS_Store
 Thumbs.db
-desktop.ini
 *.zip
-*.log
-*.bak
-*.tmp
-node_modules/
-vendor/
 build/
+node_modules/
 .vscode/
 .idea/
-.phpunit.result.cache
+*.log
