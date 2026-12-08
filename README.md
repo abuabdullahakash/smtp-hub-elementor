@@ -7,8 +7,8 @@ Production-hardened WordPress SMTP mailer, branded HTML auto-responder, and unif
 [![CI](https://github.com/abuabdullahakash/smtp-hub-elementor/actions/workflows/ci.yml/badge.svg)](https://github.com/abuabdullahakash/smtp-hub-elementor/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/abuabdullahakash/smtp-hub-elementor?color=10b981)](https://github.com/abuabdullahakash/smtp-hub-elementor/releases/latest)
 [![Total Downloads](https://img.shields.io/github/downloads/abuabdullahakash/smtp-hub-elementor/total?color=6366f1)](https://github.com/abuabdullahakash/smtp-hub-elementor/releases)
-![WordPress 5.8 - 7.0](https://img.shields.io/badge/WordPress-5.8%20--%207.0-21759b?logo=wordpress&logoColor=white)
-![PHP 7.4 - 8.3+](https://img.shields.io/badge/PHP-7.4%20--%208.3%2B-777bb4?logo=php&logoColor=white)
+![WordPress 5.8 - 7.1](https://img.shields.io/badge/WordPress-5.8%20--%207.1-21759b?logo=wordpress&logoColor=white)
+![PHP 7.4 - 8.5](https://img.shields.io/badge/PHP-7.4%20--%208.5-777bb4?logo=php&logoColor=white)
 ![MySQL 8.0 Compatible](https://img.shields.io/badge/MySQL-8.0%20Strict%20Ready-4479a1?logo=mysql&logoColor=white)
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-orange.svg)](./LICENSE)
 
